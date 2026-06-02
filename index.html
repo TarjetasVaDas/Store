@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaDa's - Tarjetas y Más</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --rose:#f2a7bb;
+    --rose-light:#fde8ef;
+    --rose-dark:#c4607a;
+    --sage:#b5c9b0;
+    --sage-light:#e8f0e6;
+    --cream:#fdf6f0;
+    --cream-dark:#f5ece3;
+    --text:#5a3e3e;
+    --text-muted:#9a7a7a;
+    --white:#fff;
+    --border:#e8d5d5;
+  }
+  body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+
+  /* HEADER */
+  header{background:var(--white);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(194,120,130,.08)}
+  .header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px;gap:1rem}
+  .logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--rose-dark);letter-spacing:.03em;white-space:nowrap}
+  .logo span{font-style:italic;color:var(--text-muted);font-size:1rem;display:block;font-family:'Lato',sans-serif;font-weight:300;letter-spacing:.15em}
+  .header-actions{display:flex;gap:.75rem;align-items:center;flex-shrink:0}
+  .btn-contact{display:flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:50px;border:1.5px solid var(--rose);color:var(--rose-dark);background:var(--white);font-size:.85rem;cursor:pointer;text-decoration:none;transition:.2s}
+  .btn-contact:hover{background:var(--rose-light)}
+  .btn-contact svg{width:16px;height:16px;flex-shrink:0}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--rose-light) 0%,var(--cream) 60%,var(--sage-light) 100%);padding:3rem 1.5rem 2.5rem;text-align:center;border-bottom:1px solid var(--border)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--rose-dark);margin-bottom:.5rem}
+  .hero p{color:var(--text-muted);font-size:1rem;font-weight:300;max-width:480px;margin:0 auto 1.5rem}
+  .hero-divider{display:flex;align-items:center;justify-content:center;gap:.75rem;color:var(--rose)}
+  .hero-divider::before,.hero-divider::after{content:'';flex:1;max-width:80px;height:1px;background:var(--rose)}
+
+  /* FILTERS */
+  .filters-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;position:sticky;top:70px;z-index:90}
+  .filters-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+  .filter-btn{padding:.35rem .9rem;border-radius:50px;border:1.5px solid var(--border);background:var(--white);color:var(--text-muted);font-size:.82rem;cursor:pointer;transition:.2s;font-family:'Lato',sans-serif}
+  .filter-btn:hover{border-color:var(--rose);color:var(--rose-dark)}
+  .filter-btn.active{background:var(--rose-light);border-color:var(--rose);color:var(--rose-dark);font-weight:400}
+  .search-input{margin-left:auto;padding:.35rem .9rem;border-radius:50px;border:1.5px solid var(--border);font-size:.82rem;font-family:'Lato',sans-serif;color:var(--text);background:var(--cream);outline:none;width:200px;transition:.2s}
+  .search-input:focus{border-color:var(--rose);background:var(--white)}
+
+  /* GRID */
+  main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+  .status-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+  .status-bar span{font-size:.85rem;color:var(--text-muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+
+  /* CARD */
+  .card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.22s;cursor:pointer}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(194,120,130,.15);border-color:var(--rose)}
+  .card-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--rose)}
+  .card-img.placeholder{background:linear-gradient(135deg,var(--rose-light),var(--sage-light))}
+  .card-body{padding:.9rem 1rem}
+  .card-category{font-size:.72rem;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
+  .card-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);margin-bottom:.3rem;line-height:1.35}
+  .card-desc{font-size:.8rem;color:var(--text-muted);margin-bottom:.7rem;line-height:1.5}
+  .card-footer{display:flex;align-items:center;justify-content:space-between}
+  .card-price{font-size:1rem;font-weight:400;color:var(--rose-dark);font-family:'Playfair Display',serif}
+  .card-btn{font-size:.75rem;padding:.3rem .75rem;border-radius:50px;border:1.5px solid var(--rose);color:var(--rose-dark);background:var(--white);cursor:pointer;transition:.2s;text-decoration:none}
+  .card-btn:hover{background:var(--rose-light)}
+
+  /* LOADER */
+  .loader{text-align:center;padding:2.5rem;color:var(--text-muted);font-size:.9rem}
+  .loader-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin:0 3px;animation:bounce .8s infinite}
+  .loader-dot:nth-child(2){animation-delay:.15s}
+  .loader-dot:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+
+  /* EMPTY */
+  .empty{text-align:center;padding:3rem;color:var(--text-muted)}
+  .empty svg{width:48px;height:48px;margin:0 auto 1rem;opacity:.4}
+
+  /* FOOTER */
+  footer{background:var(--white);border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;margin-top:3rem}
+  .footer-inner{max-width:1100px;margin:0 auto}
+  .footer-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--rose-dark);margin-bottom:.5rem}
+  .footer-links{display:flex;justify-content:center;gap:1.25rem;margin:.75rem 0;flex-wrap:wrap}
+  .footer-links a{display:flex;align-items:center;gap:.4rem;color:var(--rose-dark);text-decoration:none;font-size:.88rem}
+  .footer-links a:hover{text-decoration:underline}
+  .footer-copy{font-size:.75rem;color:var(--text-muted);margin-top:1rem}
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(90,62,62,.45);z-index:200;align-items:center;justify-content:center;padding:1rem}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--white);border-radius:16px;max-width:480px;width:100%;padding:1.75rem;position:relative;max-height:90vh;overflow-y:auto}
+  .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-muted);line-height:1}
+  .modal-img{width:100%;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,var(--rose-light),var(--sage-light));display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem}
+  .modal-cat{font-size:.75rem;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.1em}
+  .modal-name{font-family:'Playfair Display',serif;font-size:1.5rem;margin:.25rem 0 .5rem}
+  .modal-desc{font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem}
+  .modal-price{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--rose-dark);margin-bottom:1.25rem}
+  .modal-wa{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.7rem;border-radius:50px;background:#25d366;color:#fff;border:none;font-size:.95rem;cursor:pointer;text-decoration:none;transition:.2s}
+  .modal-wa:hover{background:#1ebe5d}
+
+  @media(max-width:600px){
+    .logo{font-size:1.4rem}
+    .search-input{width:140px}
+    .hero h1{font-size:1.8rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">VaDa's<span>✦ tarjetas artesanales ✦</span></div>
+    <div class="header-actions">
+      <a class="btn-contact" href="https://wa.me/5491100000000?text=Hola!%20Vi%20tu%20catálogo%20y%20quiero%20consultar%20😊" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn-contact" href="https://instagram.com/vadas.artesanal" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>✦ VaDa's ✦</h1>
+  <p>Tarjetas artesanales y creaciones con papel hechas con amor 🌸</p>
+  <div class="hero-divider">❀</div>
+</div>
+
+<div class="filters-wrap">
+  <div class="filters-inner">
+    <button class="filter-btn active" data-cat="Todos">Todos</button>
+    <button class="filter-btn" data-cat="Tarjetas">Tarjetas</button>
+    <button class="filter-btn" data-cat="Sobres">Sobres</button>
+    <button class="filter-btn" data-cat="Scrapbook">Scrapbook</button>
+    <button class="filter-btn" data-cat="Origami">Origami</button>
+    <button class="filter-btn" data-cat="Marcos">Marcos</button>
+    <button class="filter-btn" data-cat="Otros">Otros</button>
+    <input class="search-input" type="text" placeholder="🔍 Buscar..." id="searchInput">
+  </div>
+</div>
+
+<main>
+  <div class="status-bar">
+    <span id="productCount">Cargando productos...</span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="loader" id="loader">
+    <span class="loader-dot"></span><span class="loader-dot"></span><span class="loader-dot"></span>
+    <p style="margin-top:.75rem">Cargando productos...</p>
+  </div>
+  <div style="text-align:center;margin-top:1.5rem">
+    <button id="loadMoreBtn" style="display:none;padding:.6rem 2rem;border-radius:50px;border:1.5px solid #f2a7bb;background:#fff;color:#c4607a;cursor:pointer;font-family:'Lato',sans-serif;font-size:.9rem" onclick="loadMore()">Cargar más ✦</button>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">VaDa's ✦ con amor</div>
+    <p style="font-size:.85rem;color:#9a7a7a">¿Te gustó algo? ¡Consultame sin compromiso!</p>
+    <div class="footer-links">
+      <a href="https://wa.me/5491100000000" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://instagram.com/vadas.artesanal" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+    </div>
+    <p class="footer-copy">© 2025 VaDa's · Hecho con ❤️ · Buenos Aires, Argentina</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-cat" id="modalCat"></div>
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <a class="modal-wa" id="modalWa" href="#" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+// ── CONFIGURACIÓN ──────────────────────────────────────────────
+// Reemplazá este ID con el de tu Google Sheet publicado como CSV
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRCU4YbyDMnW4zTYUO6gEaG9EfhN1R5lVC6hrv0OzFNXmPE8EQkrsAN4cXV3i_D5t4L5nN21dSBN-dW/pub?gid=0&single=true&output=csv';
+const WA_NUMBER = '5493815757096'; // Tu número de WhatsApp (sin +)
+const PAGE_SIZE = 20;
+
+// Emojis de placeholder por categoría
+const EMOJIS = {
+  'Tarjetas':'💌','Sobres':'✉️','Scrapbook':'📓','Origami':'🦢','Marcos':'🖼️','Otros':'🎀'
+};
+
+let allProducts = [], filtered = [], page = 0, currentCat = 'Todos', currentSearch = '';
+
+// ── DEMO DATA (se usa si no hay Sheet configurado) ─────────────
+const DEMO = [
+  {nombre:'Tarjeta floral romántica',categoria:'Tarjetas',precio:'$850',descripcion:'Tarjeta hecha a mano con flores secas y papel texturizado. Ideal para regalos especiales.',emoji:'💌'},
+  {nombre:'Sobre kraft con encaje',categoria:'Sobres',precio:'$450',descripcion:'Sobre artesanal de papel kraft decorado con encaje y cinta de raso.',emoji:'✉️'},
+  {nombre:'Álbum scrapbook vintage',categoria:'Scrapbook',precio:'$2.800',descripcion:'Álbum de 20 páginas con estética vintage, ideal para guardar recuerdos.',emoji:'📓'},
+  {nombre:'Grulla de origami',categoria:'Origami',precio:'$350',descripcion:'Grulla tradicional japonesa en papel washi floreado.',emoji:'🦢'},
+  {nombre:'Marco de papel trenzado',categoria:'Marcos',precio:'$1.200',descripcion:'Marco 15x20 decorado con técnica de papel trenzado y flores en relieve.',emoji:'🖼️'},
+  {nombre:'Tarjeta pop-up corazón',categoria:'Tarjetas',precio:'$950',descripcion:'Tarjeta con corazón 3D que se despliega al abrirla. Perfecta para San Valentín.',emoji:'💌'},
+  {nombre:'Set 5 sobres florales',categoria:'Sobres',precio:'$1.600',descripcion:'Juego de 5 sobres con estampados florales acuarelados, diferentes colores.',emoji:'✉️'},
+  {nombre:'Mariposa origami colgante',categoria:'Origami',precio:'$280',descripcion:'Móvil con 3 mariposas de origami en papel perlado.',emoji:'🦢'},
+  {nombre:'Caja regalo decorada',categoria:'Otros',precio:'$1.500',descripcion:'Cajita de papel grueso decorada con técnica decoupage y detalles artesanales.',emoji:'🎀'},
+  {nombre:'Tarjeta acuarela primavera',categoria:'Tarjetas',precio:'$780',descripcion:'Tarjeta pintada a mano con acuarelas, motivos de flores silvestres.',emoji:'💌'},
+  {nombre:'Marcapáginas bordado',categoria:'Otros',precio:'$320',descripcion:'Marcapáginas de cartón duro con bordado a mano en hilo de seda.',emoji:'🎀'},
+  {nombre:'Invitación boda artesanal',categoria:'Tarjetas',precio:'$1.100',descripcion:'Invitación personalizable con diseño romántico, sobre incluido.',emoji:'💌'},
+];
+
+function parseCSV(csv){
+  const lines = csv.trim().split('\n');
+  const headers = lines[0].replace(/"/g,'').split(',').map(h=>h.trim());
+  return lines.slice(1).map(line=>{
+    const vals = line.match(/(".*?"|[^,]+)/g)||[];
+    const obj={};
+    headers.forEach((h,i)=>{ obj[h]=(vals[i]||'').replace(/^"|"$/g,'').trim(); });
+    obj.emoji = EMOJIS[obj.categoria]||'🎀';
+    return obj;
+  }).filter(p=>p.nombre);
+}
+
+async function loadSheet(){
+  try{
+    if(SHEET_URL.includes('TU_ID_AQUI')) throw new Error('demo');
+    const r = await fetch(SHEET_URL);
+    const csv = await r.text();
+    return parseCSV(csv);
+  }catch(e){
+    return DEMO;
+  }
+}
+
+function renderCard(p){
+  const div = document.createElement('div');
+  div.className='card';
+  const hasImg = p.imagen && !p.imagen.includes('TU');
+  div.innerHTML=`
+    <div class="card-img placeholder" style="${hasImg?`background-image:url('${p.imagen}');background-size:cover;background-position:center`:''}">
+      ${hasImg?'':p.emoji||'🎀'}
+    </div>
+    <div class="card-body">
+      <div class="card-category">${p.categoria||''}</div>
+      <div class="card-name">${p.nombre}</div>
+      <div class="card-desc">${p.descripcion||''}</div>
+      <div class="card-footer">
+        <div class="card-price">${p.precio||''}</div>
+        <button class="card-btn">Ver más</button>
+      </div>
+    </div>`;
+  div.onclick=()=>openModal(p);
+  return div;
+}
+
+function applyFilters(){
+  filtered = allProducts.filter(p=>{
+    const catOk = currentCat==='Todos'||p.categoria===currentCat;
+    const q = currentSearch.toLowerCase();
+    const searchOk = !q||(p.nombre||'').toLowerCase().includes(q)||(p.descripcion||'').toLowerCase().includes(q)||(p.categoria||'').toLowerCase().includes(q);
+    return catOk && searchOk;
+  });
+  page=0;
+  document.getElementById('productGrid').innerHTML='';
+  renderPage();
+}
+
+function renderPage(){
+  const grid=document.getElementById('productGrid');
+  const slice=filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+  slice.forEach(p=>grid.appendChild(renderCard(p)));
+  page++;
+  document.getElementById('loadMoreBtn').style.display=filtered.length>page*PAGE_SIZE?'inline-block':'none';
+  document.getElementById('productCount').textContent=`Mostrando ${Math.min(page*PAGE_SIZE,filtered.length)} de ${filtered.length} productos`;
+}
+
+function loadMore(){ renderPage(); }
+
+function openModal(p){
+  document.getElementById('modalImg').textContent=p.emoji||'🎀';
+  if(p.imagen&&!p.imagen.includes('TU')){
+    document.getElementById('modalImg').style.cssText=`background-image:url('${p.imagen}');background-size:cover;background-position:center`;
+    document.getElementById('modalImg').textContent='';
+  }
+  document.getElementById('modalCat').textContent=p.categoria||'';
+  document.getElementById('modalName').textContent=p.nombre;
+  document.getElementById('modalDesc').textContent=p.descripcion||'';
+  document.getElementById('modalPrice').textContent=p.precio||'';
+  document.getElementById('modalWa').href=`https://wa.me/${WA_NUMBER}?text=Hola!%20Vi%20en%20tu%20catálogo%20*${encodeURIComponent(p.nombre)}*%20y%20quiero%20consultar%20😊`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat=btn.dataset.cat;
+    applyFilters();
+  });
+});
+
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ currentSearch=e.target.value; applyFilters(); },300);
+});
+
+(async()=>{
+  allProducts=await loadSheet();
+  document.getElementById('loader').style.display='none';
+  filtered=[...allProducts];
+  renderPage();
+})();
+</script>
+</body>
+</html>
