@@ -58,7 +58,7 @@
   /* CARD */
   .card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.22s;cursor:pointer}
   .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(194,120,130,.15);border-color:var(--rose)}
-  .card-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--rose)}
+  .card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--rose)}
   .card-img.placeholder{background:linear-gradient(135deg,var(--rose-light),var(--sage-light))}
   .card-body{padding:.9rem 1rem}
   .card-category{font-size:.72rem;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
@@ -252,8 +252,11 @@ function renderCard(p){
   const div = document.createElement('div');
   div.className='card';
       const hasImg = p.imagen && !p.imagen.includes('TU');
+  const ajuste = p.ajuste||'cover';
+  const pos = ajuste==='top'?'top center':ajuste==='bottom'?'bottom center':'center';
+  const size = ajuste==='contain'?'contain':'cover';
   div.innerHTML=`
-    <div class="card-img placeholder" style="${hasImg?`background-image:url('${p.imagen}');background-size:contain;background-position:center;background-repeat:no-repeat`:''}">
+    <div class="card-img placeholder" style="${hasImg?`background-image:url('${p.imagen}');background-size:${size};background-position:${pos};background-repeat:no-repeat`:''}">
       ${hasImg?'':p.emoji||'🎀'}
     </div>
     <div class="card-body">
