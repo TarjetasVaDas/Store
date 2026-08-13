@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VaDa's - Tarjetas y Más</title>
+<title>VaDa's - Tarjetas Artesanales</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
 
@@ -58,7 +58,7 @@
   /* CARD */
   .card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.22s;cursor:pointer}
   .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(194,120,130,.15);border-color:var(--rose)}
-  .card-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--rose)}
+  .card-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:var(--rose)}
   .card-img.placeholder{background:linear-gradient(135deg,var(--rose-light),var(--sage-light))}
   .card-body{padding:.9rem 1rem}
   .card-category{font-size:.72rem;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
@@ -94,7 +94,8 @@
   .modal-overlay.open{display:flex}
   .modal{background:var(--white);border-radius:16px;max-width:480px;width:100%;padding:1.75rem;position:relative;max-height:90vh;overflow-y:auto}
   .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-muted);line-height:1}
-  .modal-img{width:100%;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,var(--rose-light),var(--sage-light));display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem}
+  .modal-img{width:100%;border-radius:10px;background:linear-gradient(135deg,var(--rose-light),var(--sage-light));display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem;overflow:hidden}
+  .modal-img img{width:100%;height:auto;display:block;border-radius:10px}
   .modal-cat{font-size:.75rem;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.1em}
   .modal-name{font-family:'Playfair Display',serif;font-size:1.5rem;margin:.25rem 0 .5rem}
   .modal-desc{font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem}
@@ -197,8 +198,8 @@
 <script>
 // ── CONFIGURACIÓN ──────────────────────────────────────────────
 // Reemplazá este ID con el de tu Google Sheet publicado como CSV
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT741-MIEERwYGRtiWxvrOONAhkDZrTBTnxt_h90lk6LspIbgYax9j4UbF0md_nJnGXzN6F4uywfx7s/pub?output=csv';
-const WA_NUMBER = '5493815757096'; // Tu número de WhatsApp (sin +)
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/TU_ID_AQUI/gviz/tq?tqx=out:csv&sheet=Productos';
+const WA_NUMBER = '5491100000000'; // Tu número de WhatsApp (sin +)
 const PAGE_SIZE = 20;
 
 // Emojis de placeholder por categoría
@@ -250,9 +251,9 @@ async function loadSheet(){
 function renderCard(p){
   const div = document.createElement('div');
   div.className='card';
-  const hasImg = p.imagen && !p.imagen.includes('TU');
+      const hasImg = p.imagen && !p.imagen.includes('TU');
   div.innerHTML=`
-    <div class="card-img placeholder" style="${hasImg?`background-image:url('${p.imagen}');background-size:cover;background-position:center`:''}">
+    <div class="card-img placeholder" style="${hasImg?`background-image:url('${p.imagen}');background-size:contain;background-position:center;background-repeat:no-repeat`:''}">
       ${hasImg?'':p.emoji||'🎀'}
     </div>
     <div class="card-body">
@@ -292,10 +293,16 @@ function renderPage(){
 function loadMore(){ renderPage(); }
 
 function openModal(p){
-  document.getElementById('modalImg').textContent=p.emoji||'🎀';
+  const modalImgEl = document.getElementById('modalImg');
+  modalImgEl.innerHTML='';
+  modalImgEl.style.cssText='';
   if(p.imagen&&!p.imagen.includes('TU')){
-    document.getElementById('modalImg').style.cssText=`background-image:url('${p.imagen}');background-size:cover;background-position:center`;
-    document.getElementById('modalImg').textContent='';
+    const img=document.createElement('img');
+    img.src=p.imagen;
+    img.alt=p.nombre;
+    modalImgEl.appendChild(img);
+  } else {
+    modalImgEl.textContent=p.emoji||'🎀';
   }
   document.getElementById('modalCat').textContent=p.categoria||'';
   document.getElementById('modalName').textContent=p.nombre;
